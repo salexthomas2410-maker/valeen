@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 12px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background-color: white;
+      color: #333;
+      position: absolute;
+      top: 80px;
+      left: calc(50% + 120px); /* 👈 starts next to Yes */
+      transform: translateX(-50%);
+    }
+
+    .heart-spin {
+      font-size: 6rem;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg) scale(1); }
+      to { transform: rotate(360deg) scale(1.2); }
+    }
+
+    img {
+      margin-top: 20px;
+      width: 250px;
+    }
+
+    .heart-float {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="content">
+    <h1>Will you be my valentine?</h1>
+    <button class="yes" onclick="yesClicked()">Yes</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.style.transition = "top 0.15s ease, left 0.15s ease";
+
+    function moveNoButton() {
+      const step = 80; // 👈 small movement distance
+      const padding = 20;
+
+      let currentX = noBtn.offsetLeft;
+      let currentY = noBtn.offsetTop;
+
+      // Random small nudge
+      let dx = (Math.random() - 0.5) * step;
+      let dy = (Math.random() - 0.5) * step;
+
+      let newX = currentX + dx;
+      let newY = currentY + dy;
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      // Clamp to screen bounds
+      newX = Math.max(padding, Math.min(newX, maxX));
+      newY = Math.max(padding, Math.min(newY, maxY));
+
+      noBtn.style.left = `${newX}px`;
+      noBtn.style.top = `${newY}px`;
+      noBtn.style.transform = "none";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    function yesClicked() {
+      const content = document.getElementById("content");
+
+      content.innerHTML = `
+        <div class="heart-spin">💖</div>
+        <h1>Thinking...</h1>
+      `;
+
+      setTimeout(() => {
+        content.innerHTML = `
+          <h1>you were right, like always.</h1>
+          <img src="https://i.giphy.com/3oriO0OEd9QIDdllqo.gif" alt="Cute panda">
+        `;
+      }, 2000);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart-float";
+      heart.innerText = ["💖", "💕", "💗", "💘"][Math.floor(Math.random() * 4)];
+
+      heart.style.fontSize = `${Math.random() * 20 + 10}px`;
+      heart.style.left = `${Math.random() * 100}vw`;
+      heart.style.animationDuration = `${Math.random() * 3 + 4}s`;
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
+
